@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Price Prediction</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Car Price Prediction</h1>
+    <p>Predict the selling price of your car</p>
+
+    <form action="/predict" method="POST">
+
+        <label>Company Name</label>
+        <select name="company" required>
+            <option value="">Select Company</option>
+            {% for company in companies %}
+            <option value="{{ company }}">{{ company }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Car Model</label>
+        <select name="name" required>
+            <option value="">Select Model</option>
+            {% for name in names %}
+            <option value="{{ name }}">{{ name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Year</label>
+        <select name="year" required>
+            <option value="">Select Year</option>
+            {% for year in years %}
+            <option value="{{ year }}">{{ year }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Fuel Type</label>
+        <select name="fuel_type" required>
+            <option value="">Select Fuel Type</option>
+            {% for fuel in fuel_types %}
+            <option value="{{ fuel }}">{{ fuel }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Kilometers Driven</label>
+        <input type="number" name="kms_driven"
+        placeholder="Enter kilometers" min="0" required>
+
+        <button type="submit">Predict Price</button>
+
+    </form>
+
+    {% if prediction is defined %}
+    <div class="result">
+        <h2>Predicted Price</h2>
+        <h1>₹ {{ "{:,.0f}".format(prediction) }}</h1>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
